@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milo - Your AI Assistant</title>
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 { color: #60a5fa; }
+    button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      padding: 18px 30px;
+      border-radius: 15px;
+      font-size: 18px;
+      margin: 10px;
+    }
+    #answer { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <h1>Meet Milo ❤️</h1>
+  <p>Your personal assistant</p>
+  <button onclick="talk()">🎤 Talk to Milo</button>
+  <div id="answer">Hi! I'm Milo. How can I help?</div>
+
+  <script>
+    function talk() {
+      const Speech = window.SpeechRecognition ||
+                     window.webkitSpeechRecognition;
+
+      if (!Speech) {
+        document.getElementById("answer").innerText =
+          "Voice recognition isn't supported in this browser.";
+        return;
+      }
+
+      const mic = new Speech();
+      mic.lang = "en-US";
+
+      mic.onresult = function(event) {
+        const words = event.results[0][0].transcript;
+        document.getElementById("answer").innerText =
+          "You said: " + words;
+
+        const voice = new SpeechSynthesisUtterance(
+          "I heard you say " + words +
+          ". I'm Milo, nice to talk to you!"
+        );
+        voice.rate = 0.95;
+        window.speechSynthesis.speak(voice);
+      };
+
+      mic.start();
+    }
+  </script>
+</body>
+</html>
